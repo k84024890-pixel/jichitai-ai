@@ -1,0 +1,72 @@
+{
+ "dates": [
+  "2026-12-12"
+ ],
+ "bids": [],
+ "services": [
+  {
+   "name": "自治体AI zevo",
+   "vendor": "シフトプラス株式会社",
+   "announced": "2026-12-10",
+   "task": "庁内の文書作成・調べもの",
+   "features": "複数の生成AIモデルを選んで使える。12月に4モデルを追加",
+   "pricing": "モデル追加は追加費用なし。本体料金は公表を確認できず。10アカウントまでのトライアルあり",
+   "form": "LGWAN環境で使うシステム",
+   "lgwan": "対応",
+   "url": "https://prtimes.jp/main/html/rd/p/000000241.000056138.html",
+   "updates": [
+    {
+     "date": "2026-12-10",
+     "text": "PLaMo 3.1 Prime",
+     "url": "https://prtimes.jp/main/html/rd/p/000000241.000056138.html"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "Gemini 4 Neon",
+     "url": "https://prtimes.jp/main/html/rd/p/000000240.000056138.html"
+    },
+    {
+     "date": "2026-12-07",
+     "text": "GPT-6.2の2モデル",
+     "url": "https://prtimes.jp/main/html/rd/p/000000239.000056138.html"
+    }
+   ]
+  },
+  {
+   "name": "ごみ分別AI",
+   "vendor": "株式会社Enlyt（福岡市での名称は「ごみしるべ」）",
+   "announced": "2026-12-08",
+   "task": "住民へのごみ分別案内",
+   "features": "写真か文字で検索。自治体の分別データだけを根拠に回答。外国語10言語",
+   "pricing": "自治体向け料金は公表を確認できず（住民の利用は無料）",
+   "form": "LINEミニアプリ。契約から公開まで標準3か月",
+   "lgwan": "発表文に記載なし",
+   "url": "https://prtimes.jp/main/html/rd/p/000000031.000070902.html",
+   "updates": []
+  },
+  {
+   "name": "CompassOne",
+   "vendor": "nice2have合同会社",
+   "announced": "2026-12-07",
+   "task": "庁内のPCトラブル対応",
+   "features": "AIがPCの状態を調べ、直し方を提示。解決した手順を蓄積する",
+   "pricing": "職員1人あたり月額500円（仮の金額）。生成AIの利用料やサーバー費用は別",
+   "form": "庁内サーバー型／SaaS型",
+   "lgwan": "発表文に記載なし",
+   "url": "https://prtimes.jp/main/html/rd/p/000000007.000170867.html",
+   "updates": []
+  },
+  {
+   "name": "ジチタスク",
+   "vendor": "イマクリエ",
+   "announced": "2026-12-02",
+   "task": "自治体職員の文書作成・仕様書作成・通知の要点整理などの業務支援",
+   "features": "公用文の表記チェック、業務委託の仕様書づくり、国・県通知の要点整理など10業務をβ版で提供。入力資料にない数値や期限は推測せず【要確認】と表示する。2027年1月に50業務へ拡大予定。",
+   "pricing": "先行提供の10本は同社フルサポート契約の範囲内で追加費用なし。50本パッケージの価格は公表を確認できず",
+   "form": "フルサポート契約の自治体向け。各自治体の生成AI環境に設定して利用。生成AIツール自体は提供範囲外",
+   "lgwan": "発表文に記載なし",
+   "url": "https://prtimes.jp/main/html/rd/p/000000210.000047071.html",
+   "updates": []
+  }
+ ]
+}

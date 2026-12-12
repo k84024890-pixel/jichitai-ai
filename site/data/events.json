@@ -1,0 +1,82 @@
+{
+ "items": [
+  {
+   "id": "fukuoka-voice-ai",
+   "org": "福岡市／Verbex",
+   "kind": "実証",
+   "what": "福岡市：電話の音声AI実証",
+   "start": "2026-12-14",
+   "end": "2027-01-29",
+   "check": "回答の正確性、AIだけで完結した割合",
+   "url": "https://prtimes.jp/main/html/rd/p/000000029.000172103.html",
+   "result": "",
+   "resultDate": "",
+   "resultUrl": ""
+  },
+  {
+   "id": "setouchi-chatbot",
+   "org": "瀬戸内市",
+   "kind": "実証",
+   "what": "瀬戸内市：生成AIチャットボットの試験運用",
+   "start": "2026-12-01",
+   "end": "2027-02-28",
+   "check": "回答の精度、使いやすさ。本格導入を検討",
+   "url": "https://prtimes.jp/main/html/rd/p/000000185.000184040.html",
+   "result": "",
+   "resultDate": "",
+   "resultUrl": ""
+  },
+  {
+   "id": "takamatsu-app",
+   "org": "高松市／アルゴリトミAI",
+   "kind": "実証",
+   "what": "高松市：職員による業務アプリ開発の実証",
+   "start": "",
+   "end": "2027-03",
+   "check": "利用状況と業務改善の効果",
+   "url": "https://www.zaikei.co.jp/releases/3759274/",
+   "result": "",
+   "resultDate": "",
+   "resultUrl": ""
+  },
+  {
+   "id": "fukuoka-gomi-line",
+   "org": "福岡市／Enlyt",
+   "kind": "予定",
+   "what": "福岡市：ごみ分別案内を市のLINEメニューに追加（1月中旬の予定）",
+   "start": "2027-01",
+   "end": "",
+   "check": "",
+   "url": "https://prtimes.jp/main/html/rd/p/000000031.000070902.html",
+   "result": "",
+   "resultDate": "",
+   "resultUrl": ""
+  },
+  {
+   "id": "wakayama-ai-inquiry",
+   "org": "和歌山市",
+   "kind": "実証",
+   "what": "和歌山市：AIによる市民問い合わせ対応の実証（ホームページ・LINE）",
+   "start": "2026-12-14",
+   "end": "2027-02",
+   "check": "市が期間中に成果を判断する。窓口・電話対応の効率化の程度",
+   "url": "https://news.wbs.co.jp/222427",
+   "result": "",
+   "resultDate": "",
+   "resultUrl": ""
+  },
+  {
+   "id": "digital-ai-common-service",
+   "org": "デジタル庁",
+   "kind": "実証",
+   "what": "デジタル庁：自治体からの照会事務を自動化する国・地方AI共通サービスの実証（50〜100団体想定）",
+   "start": "2026-11-24",
+   "end": "2027-02-10",
+   "check": "生成AI機能の有用性と課題の検証結果",
+   "url": "https://www.digital.go.jp/policies/genai/0ef07948-2f5d-4b45-8ebe-ea974c20a3ac",
+   "result": "",
+   "resultDate": "",
+   "resultUrl": ""
+  }
+ ]
+}
