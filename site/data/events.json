@@ -77,6 +77,19 @@
    "result": "",
    "resultDate": "",
    "resultUrl": ""
+  },
+  {
+   "id": "nishinomiya-ai-denwa",
+   "org": "西宮市",
+   "kind": "実証",
+   "what": "西宮市：市民課へのAI電話応答の実証（24時間案内、対応外は職員へ転送）",
+   "start": "2026-10-15",
+   "end": "2026-12-15",
+   "check": "市民課への電話（年間約8万件）に対するAI応答の成果。結果の公表を確認する",
+   "url": "https://www.nishi.or.jp/kurashi/koseki/jushonoido/aidenwa.html",
+   "result": "",
+   "resultDate": "",
+   "resultUrl": ""
   }
  ]
 }
