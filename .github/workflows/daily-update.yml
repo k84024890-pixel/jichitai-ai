@@ -1,0 +1,106 @@
+# 毎朝の収集・検査・公開
+name: daily-update
+
+on:
+  schedule:
+    # 日本時間 6:43 に開始。GitHub は毎時0分に混雑して遅れやすいため、7:00 ちょうどを避ける
+    - cron: "43 6 * * *"
+      timezone: "Asia/Tokyo"
+  workflow_dispatch:
+  push:
+    # 画面やデータを手で直したときは、収集せずに公開だけ行う
+    branches: [main]
+    paths: ["site/**"]
+
+permissions: {}
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    # Claude を動かすジョブ。リポジトリは読み取りだけ
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --global @anthropic-ai/claude-code@2.1.346
+      - name: 収集
+        run: node scripts/collect.mjs
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: collected
+          path: work
+          retention-days: 3
+
+  build:
+    needs: collect
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      ok: ${{ steps.validate.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        if: github.event_name != 'push'
+        continue-on-error: true
+        with:
+          name: collected
+          path: work
+      - name: 検査して反映
+        id: validate
+        if: github.event_name != 'push'
+        run: node scripts/validate.mjs
+      - name: データを保存
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data
+          git diff --cached --quiet || (git commit -m "データ更新" && git pull --rebase origin main && git push origin HEAD:main)
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  result:
+    # 収集に失敗したときは実行全体を「失敗」にして、GitHub からメールで知らせる
+    needs: [build, deploy]
+    if: ${{ !cancelled() && needs.build.outputs.ok == 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::収集に失敗しました。画面には前回までのデータを表示しています。"
+          exit 1
