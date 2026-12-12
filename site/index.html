@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://*.workers.dev; img-src data:; base-uri 'none'; form-action 'none'">
+<title>自治体AIダッシュボード</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#333;--sub:#5f5f5f;--line:#d4d4d4;--blue:#006CFF;--cyan:#00B0B0;--gray:#787878;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14181d;--ink:#eceff2;--sub:#b4bac1;--line:#3b434c;--blue:#6aa9ff;--gray:#59616a;--on:#10151c}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Yu Gothic Medium","Yu Gothic",YuGothic,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;overflow-wrap:anywhere}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:22px;line-height:1.35;margin:0}h2{font-size:19px;line-height:1.4;margin:0 0 10px}h3{font-size:17px;line-height:1.5;margin:6px 0 4px}
+p{margin:4px 0}ol,ul{margin:4px 0;padding-left:1.4em}li{margin:4px 0}
+.sub{color:var(--sub)}.strong{font-weight:700}
+a{color:var(--blue);display:inline-block;padding:6px 0}
+button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 12px}
+button{cursor:pointer}button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#run,.main{flex:none;border-color:var(--blue);color:var(--blue)}
+nav{display:flex;border-bottom:1px solid var(--line);margin:12px 0 20px}
+nav button{flex:1;border:0;border-bottom:4px solid transparent;border-radius:0;padding:8px 2px;background:none}
+nav button[aria-selected=true]{border-color:var(--blue);color:var(--blue);font-weight:700}
+.cols{display:grid;gap:28px}
+section{margin-bottom:28px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.kind{display:inline-block;background:var(--blue);color:var(--on);border-radius:6px;padding:0 10px;font-weight:700}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;padding:9px 0}
+.body{padding:0 0 12px 18px}.body .body{padding-left:0}
+.ev{display:grid;grid-template-columns:8.5em 1fr;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.row>*{flex:1 1 140px}
+#q{width:100%;margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chips button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:700}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+thead th{background:var(--gray);color:#fff}tbody th{font-weight:400}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:20px;width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog input{width:100%;margin:8px 0 12px}
+footer{margin-top:32px;border-top:1px solid var(--line);padding-top:10px}
+@media(min-width:900px){main{padding:24px 24px 64px}nav button{flex:0 0 11em}.cols{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px}}
+@media(max-width:899px){
+ h1{font-size:18px}
+ table,tbody,tr,td,tbody th{display:block}thead{display:none}
+ tr{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+ td,tbody th{border:0;padding:3px 0}
+ td{display:grid;grid-template-columns:5.5em 1fr;gap:8px}td::before{content:attr(data-l);color:var(--sub)}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>自治体AIダッシュボード</h1>
+    <p class="sub" id="stamp">読み込み中</p>
+    <p id="state" role="status"></p></div>
+    <button id="run" type="button">今すぐ更新</button>
+  </header>
+  <nav role="tablist" aria-label="表示の切り替え">
+    <button type="button" role="tab" id="t-today" aria-controls="today">今日</button>
+    <button type="button" role="tab" id="t-svc" aria-controls="svc">サービス比較</button>
+    <button type="button" role="tab" id="t-past" aria-controls="past">過去・検索</button>
+  </nav>
+  <div id="today" role="tabpanel" aria-labelledby="t-today"></div>
+  <div id="svc" role="tabpanel" aria-labelledby="t-svc" hidden></div>
+  <div id="past" role="tabpanel" aria-labelledby="t-past" hidden>
+    <input id="q" type="search" placeholder="全期間を検索（自治体・企業・語句）" aria-label="全期間を検索">
+    <div class="row">
+      <select id="mode" aria-label="表示単位"><option value="day">日次</option><option value="week">週次（直近7日）</option></select>
+      <select id="date" aria-label="基準日"></select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="result"></div>
+  </div>
+  <footer class="sub"><p>毎朝7時ごろに自動で更新します。</p><p>要約はAIが作成しています。判断に使う前に一次ソースを確認してください。</p></footer>
+</main>
+<dialog id="dlg" aria-labelledby="dlgt">
+  <form method="dialog" id="pinform">
+    <h2 id="dlgt">今すぐ更新</h2>
+    <p>PINを入力してください。更新には5〜10分ほどかかります。</p>
+    <input id="pin" type="password" autocomplete="off" aria-label="PIN" required>
+    <p id="dlgmsg" class="strong" role="alert"></p>
+    <div class="row"><button type="button" id="cancel">閉じる</button><button type="submit" class="main" id="go">更新を開始</button></div>
+  </form>
+</dialog>
+<script>
+(() => {
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const add=(p,...c)=>{c.forEach(x=>x&&p.appendChild(x));return p};
+const link=(url,label)=>{if(!/^https:\/\//.test(url||''))return el('span','URLなし','sub');const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
+const arr=x=>Array.isArray(x)?x:[];
+const jst=iso=>iso&&!isNaN(Date.parse(iso))?new Date(iso).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'未更新';
+const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});
+const md=d=>{const m=/^(\d{4})-(\d\d)(?:-(\d\d))?$/.exec(d||'');if(!m)return d||'日付不明';const y=m[1]===today().slice(0,4)?'':m[1]+'年';return y+(+m[2])+'月'+(m[3]?+m[3]+'日':'')};
+const last=d=>d&&d.length===7?d+'-31':d||'';
+const getJSON=async p=>{const r=await fetch('data/'+p+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'});if(!r.ok)throw new Error(p+' '+r.status);return r.json()};
+
+let index={dates:[],bids:[],services:[]},reports={},events=[],status=null,config={},tag='すべて',running=null,busy=false,poll=0;
+const months=new Map();
+
+const TABS=['today','svc','past'];
+function show(id){TABS.forEach(t=>{$(t).hidden=t!==id;$('t-'+t).setAttribute('aria-selected',t===id);$('t-'+t).tabIndex=t===id?0:-1});if(id==='past')renderPast()}
+TABS.forEach((t,n)=>{$('t-'+t).onclick=()=>show(t);$('t-'+t).onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const k=TABS[(n+d+3)%3];show(k);$('t-'+k).focus()}});
+
+function loadMonth(m){if(!months.has(m))months.set(m,getJSON('archive/'+m+'.json').then(j=>{Object.assign(reports,j.reports)}).catch(e=>{months.delete(m);throw e}));return months.get(m)}
+const need=ks=>Promise.all([...new Set(ks.filter(k=>!reports[k]).map(k=>k.slice(0,7)))].map(loadMonth));
+
+function uniq(list){const s=new Set();return list.filter(x=>{if(s.has(x.url))return false;s.add(x.url);return true})}
+const itemsOf=ks=>uniq(ks.flatMap(k=>arr(reports[k]&&reports[k].items))).sort((a,b)=>String(b.published).localeCompare(String(a.published)));
+const head=i=>i.short||i.title||'';
+
+function facts(i){
+  const b=el('div');add(b,el('p',i.summary));
+  if(i.bid)add(b,el('p','締切：'+(i.bid.deadline?md(i.bid.deadline):'記載なし')+'　予算：'+(i.bid.budget||'記載なし')),el('p','委託範囲：'+(i.bid.scope||'記載なし')));
+  return add(b,el('p','公開 '+md(i.published)+'　発表元：'+(i.issuer||'未分類')+'　業務効果の数値：'+(i.effect||'未確認'),'sub'));
+}
+const src=i=>link(i.url,'一次ソースを開く：'+(i.source||''));
+function row(i,lead){
+  const d=el('details'),s=el('summary');
+  add(s,document.createTextNode((lead||'')+head(i)+'　'),lead?null:el('span',i.tag,'sub'));
+  return add(d,s,add(el('div',null,'body'),el('p',i.org,'sub'),facts(i),src(i)));
+}
+function rows(box,items){
+  const g=new Map();items.forEach(i=>{const k=i.product||i.url;g.has(k)?g.get(k).push(i):g.set(k,[i])});
+  g.forEach((v,k)=>{
+    if(v.length===1)return box.appendChild(row(v[0]));
+    const d=el('details'),b=el('div',null,'body');v.forEach(i=>b.appendChild(row(i)));
+    box.appendChild(add(d,add(el('summary'),document.createTextNode(k+'：'+v.length+'件をまとめて表示　'),el('span',v[0].tag,'sub')),b));
+  });
+}
+function list(box,title,a){if(!arr(a).length)return;const o=el('ul');arr(a).forEach(s=>o.appendChild(el('li',s)));add(box,el('h3',title),o)}
+function sec(title){return add(el('section'),el('h2',title))}
+function numbered(a){const o=el('ol');arr(a).forEach(x=>o.appendChild(el('li',x)));return o}
+
+function evState(e){const t=today();if(e.result)return'結果あり';if(e.start&&(e.start.length===7?e.start>t.slice(0,7):e.start>t))return'開始前';if(last(e.end||e.start)>=t)return e.kind==='予定'?'予定の時期':'実施中';return e.kind==='予定'?'実施を確認中':'結果待ち'}
+function eventSec(){
+  const s=sec('今後の予定と結果'),t=today(),late=x=>['結果待ち','実施を確認中','結果あり'].includes(x)?1:0,next=e=>e.start&&e.start>t?e.start:(e.end||e.start||'');
+  const open=events.filter(e=>!(e.result&&e.resultDate&&Date.parse(t)-Date.parse(e.resultDate)>30*864e5)).sort((a,b)=>late(evState(a))-late(evState(b))||next(a).localeCompare(next(b)));
+  open.forEach(e=>{
+    const when=e.end&&e.end!==e.start?(e.start?md(e.start)+'〜':'')+md(e.end):md(e.start),c=el('div');
+    add(c,el('div',e.what,'strong'),e.check?el('p','確かめること：'+e.check,'sub'):null,e.result?el('p','結果：'+e.result):null,link(e.resultUrl||e.url,'一次ソースを開く'));
+    s.appendChild(add(el('div',null,'ev'),add(el('div'),el('div',when),el('div',evState(e),'sub')),c));
+  });
+  if(!open.length)s.appendChild(el('p','追跡中の予定はありません。'));
+  return s;
+}
+function bidSec(){
+  const s=sec('募集中の公募'),t=today(),dl=i=>i.bid&&i.bid.deadline;
+  const b=arr(index.bids).filter(i=>!dl(i)||last(dl(i))>=t).sort((a,b)=>String(dl(a)||'9').localeCompare(String(dl(b)||'9')));
+  b.forEach(i=>s.appendChild(row(i,(dl(i)?'締切 '+md(dl(i)):'締切の記載なし')+'　')));
+  if(!b.length)s.appendChild(el('p','確認できた公募はありません。'));
+  return add(s,el('p','公募は各自治体のサイトに分散しているため、すべては載りません。','sub'));
+}
+
+function renderToday(){
+  const box=$('today');box.textContent='';const k=index.dates[0],r=reports[k];
+  if(!r){box.appendChild(el('p','データはまだありません。'));return}
+  if(k!==today())box.appendChild(el('p',md(k)+'のデータを表示しています。今日の分はまだ収集されていません。'));
+  const items=itemsOf([k]),picks=items.filter(i=>i.pick).sort((a,b)=>a.pick-b.pick).slice(0,3);
+  const s=sec('注目の記事'+(picks.length?'（'+picks.length+'件）':''));
+  picks.forEach(i=>s.appendChild(add(el('article',null,'card'),el('span',i.tag,'kind'),el('h3',head(i)),el('p',i.org,'sub'),facts(i),src(i))));
+  if(!picks.length)s.appendChild(el('p','この日の新着に、注目の記事はありません。'));
+  const sm=add(sec('今日の3行要約'),numbered(r.summary));
+  if(arr(r.topics).length||arr(r.insights).length){const b=el('div',null,'body');list(b,'注目テーマ',r.topics);list(b,'自治体DXへの示唆',r.insights);const d=add(el('details'),el('summary','注目テーマと自治体DXへの示唆'),b);d.open=innerWidth>=900;sm.appendChild(d)}
+  const rest=items.filter(i=>!picks.includes(i)&&i.tag!=='公募'),ot=sec('その他の記事（'+rest.length+'件）');rows(ot,rest);if(!rest.length)ot.appendChild(el('p','ありません。'));
+  if(r.note)ot.appendChild(add(el('details'),el('summary','収集の但し書き'),add(el('div',null,'body'),el('p',r.note))));
+  const cols=el('div',null,'cols'),ev=eventSec(),bd=bidSec();
+  if(innerWidth<900)add(cols,add(el('div'),sm,s,ev,bd,ot));else add(cols,add(el('div'),s,ot),add(el('div'),sm,ev,bd));
+  box.appendChild(cols);
+}
+
+function renderSvc(){
+  const box=$('svc');box.textContent='';const all=[...arr(index.services)].sort((a,b)=>String(b.announced||'').localeCompare(String(a.announced||'')));
+  box.appendChild(el('h2','新サービス・ピックアップ比較（'+all.length+'件）'));
+  if(!all.length){box.appendChild(el('p','該当するサービスはまだありません。'));return}
+  const H=['対象業務','特徴','料金','導入形態','LGWAN','発表・更新'],hr=el('tr'),tb=el('tbody');
+  ['サービス',...H].forEach(h=>{const c=el('th',h);c.scope='col';hr.appendChild(c)});
+  all.forEach(s=>{
+    const r=el('tr'),n=el('th');n.scope='row';add(r,add(n,el('div',s.name,'strong'),el('div',s.vendor,'sub'),link(s.url,'一次ソースを開く')));
+    [s.task,s.features,s.pricing,s.form,s.lgwan].forEach((v,x)=>{const c=el('td');c.dataset.l=H[x];r.appendChild(add(c,el('div',v||'公表を確認できず')))});
+    const c=el('td'),w=add(el('div'),el('div',md(s.announced)));c.dataset.l=H[5];arr(s.updates).forEach(u=>w.appendChild(link(u.url,md(u.date)+' '+u.text)));
+    tb.appendChild(add(r,add(c,w)));
+  });
+  box.appendChild(add(el('table'),add(el('thead'),hr),tb));
+}
+
+const TAGS=['すべて','新サービス','導入事例','実証実験','公募','制度・ガイドライン','調査'];
+TAGS.forEach(t=>{const b=el('button',t);b.type='button';b.setAttribute('aria-pressed',t===tag);b.onclick=()=>{tag=t;[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed',c.textContent===t));renderPast()};$('chips').appendChild(b)});
+let turn=0;
+async function renderPast(){
+  const me=++turn,box=$('result'),q=$('q').value.trim().toLowerCase(),week=$('mode').value==='week',d=$('date').value;
+  $('mode').disabled=$('date').disabled=!!q;
+  const end=Date.parse(d),ks=q?index.dates:index.dates.filter(k=>week?Date.parse(k)<=end&&Date.parse(k)>=end-6*864e5:k===d);
+  if(ks.some(k=>!reports[k])){box.textContent='読み込み中です。';try{await need(ks)}catch(_){if(me===turn)box.textContent='過去データを読み込めませんでした。通信状態を確認して、もう一度操作してください。';return}if(me!==turn)return}
+  box.textContent='';
+  const text=i=>[i.title,i.short,i.org,i.source,i.tag,i.summary,i.product,i.effect,i.issuer,i.bid&&i.bid.scope].join(' ').toLowerCase();
+  const words=q.split(/\s+/),items=itemsOf(ks).filter(i=>(tag==='すべて'||i.tag===tag)&&(!q||words.every(w=>text(i).includes(w))));
+  if(!q&&ks.length&&reports[ks[0]]){
+    const r=reports[ks[0]],s=add(sec(week?'直近7日の傾向':md(ks[0])+'の3行要約'),numbered(week&&arr(r.weekly).length?r.weekly:r.summary));
+    list(s,'注目テーマ',r.topics);list(s,'自治体DXへの示唆',r.insights);
+    if(week&&ks.length>1){const b=el('div',null,'body');ks.forEach(k=>b.appendChild(el('p',md(k)+'：'+arr(reports[k].summary).join(' '))));s.appendChild(add(el('details'),el('summary','日ごとの要約を見る'),b))}
+    box.appendChild(s);
+  }
+  const s=sec((q?'検索結果：全期間の記事（':'記事（')+items.length+'件）');rows(s,items);if(!items.length)s.appendChild(el('p','条件に合う記事はありません。'));box.appendChild(s);
+}
+
+function renderStatus(){
+  const s=status||{};
+  $('stamp').textContent='最終更新 '+jst(s.lastSuccess)+(s.state==='done'&&s.message?'　'+s.message:'');
+  $('state').classList.toggle('strong',s.state==='error'&&!running);
+  $('state').textContent=running?'状態：更新中'+(running.startedAt?'（'+jst(running.startedAt)+'に開始）':''):s.state==='error'?'状態：'+jst(s.lastRun)+'の更新に失敗　'+(s.message||''):s.state==='done'?'状態：完了':'';
+  $('run').disabled=!!running||busy;$('run').textContent=running?'更新中':'今すぐ更新';
+}
+async function checkWorker(){
+  if(!config.workerUrl)return;
+  try{const r=await fetch(config.workerUrl+'/status',{cache:'no-store'});if(!r.ok)return;const j=await r.json(),was=!!running;running=j.running?j:null;
+    clearTimeout(poll);if(running)poll=setTimeout(checkWorker,20000);else if(was)await load();
+    renderStatus();
+  }catch(_){if(running)poll=setTimeout(checkWorker,30000)}
+}
+$('run').onclick=()=>{$('dlgmsg').textContent=config.workerUrl?'':'更新ボタンはまだ設定されていません。README の「更新ボタンの設定」を行ってください。';$('go').disabled=!config.workerUrl;$('pin').value='';$('dlg').showModal()};
+$('cancel').onclick=()=>$('dlg').close();
+$('dlg').onclose=()=>{$('pin').value=''};
+$('pinform').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;busy=true;$('go').disabled=true;$('dlgmsg').textContent='送信中です。';
+  try{
+    const r=await fetch(config.workerUrl+'/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:$('pin').value})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok){running={startedAt:new Date().toISOString()};$('dlg').close();clearTimeout(poll);poll=setTimeout(checkWorker,25000)}
+    else $('dlgmsg').textContent=j.message||'開始できませんでした（'+r.status+'）。時間をおいてもう一度押してください。';
+  }catch(_){$('dlgmsg').textContent='更新の受付に接続できません。会社のネットワークで止められている場合は、スマホから押してください。'}
+  $('pin').value='';busy=false;$('go').disabled=false;renderStatus();
+};
+$('mode').onchange=$('date').onchange=$('q').oninput=renderPast;
+matchMedia('(min-width:900px)').addEventListener('change',renderToday);
+
+async function load(){
+  const [i,s,e]=await Promise.all([getJSON('index.json'),getJSON('status.json'),getJSON('events.json')]);
+  index=i;status=s;events=arr(e.items);months.clear();reports={};
+  if(index.dates[0])reports[index.dates[0]]=await getJSON('reports/'+index.dates[0]+'.json');
+  const sel=$('date'),keep=sel.value,latest=sel.selectedIndex<=0;sel.textContent='';
+  index.dates.forEach(k=>{const o=el('option',k);o.value=k;sel.appendChild(o)});sel.value=!latest&&index.dates.includes(keep)?keep:index.dates[0]||'';
+  renderToday();renderSvc();if(!$('past').hidden)renderPast();renderStatus();
+}
+show('today');
+(async()=>{
+  try{await load()}catch(_){$('stamp').textContent='データを読み込めませんでした。再読み込みしてください。'}
+  try{const c=await fetch('config.json',{cache:'no-store'});if(c.ok)config=await c.json()}catch(_){}
+  if(config.workerUrl&&!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(config.workerUrl))config={};
+  checkWorker();
+})();
+})();
+</script>
+</body>
+</html>
