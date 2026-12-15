@@ -1,11 +1,43 @@
 {
  "dates": [
+  "2026-12-16",
   "2026-12-14",
   "2026-12-13",
   "2026-12-12"
  ],
- "bids": [],
+ "bids": [
+  {
+   "title": "AIを活用した福祉事業者からの問い合わせ対応事業業務委託",
+   "short": "大阪市、福祉事業者向けAI問い合わせ対応を公募",
+   "published": "2026-12-09",
+   "source": "大阪市（公募型プロポーザル）",
+   "url": "https://www.city.osaka.lg.jp/templates/proposal_hattyuuannkenn/fukushi/0000693538.html",
+   "org": "大阪市",
+   "tag": "公募",
+   "issuer": "自治体",
+   "effect": "対象外",
+   "summary": "大阪市が、福祉事業者からの問い合わせにAIで対応する事業の委託先を公募型プロポーザルで募集している。企画提案書の提出は令和9年1月13日15時までである。",
+   "bid": {
+    "deadline": "2027-01-13",
+    "budget": "",
+    "scope": "AIを活用した福祉事業者からの問い合わせ対応事業の委託"
+   },
+   "pick": 2
+  }
+ ],
  "services": [
+  {
+   "name": "QueryLift",
+   "vendor": "QueryLift株式会社",
+   "announced": "2026-12-15",
+   "task": "住民が使う生成AIの回答と公式サイトの記載の照合",
+   "features": "登録した質問に対する6つの生成AIの回答を毎日取得し、公式サイトと照らして各文を分類する。改善案の作成もできる。",
+   "pricing": "公表を確認できず",
+   "form": "プラットフォームとして提供",
+   "lgwan": "発表文に記載なし",
+   "url": "https://prtimes.jp/main/html/rd/p/000000008.000162828.html",
+   "updates": []
+  },
   {
    "name": "自治体AI zevo",
    "vendor": "シフトプラス株式会社",

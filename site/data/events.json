@@ -90,6 +90,32 @@
    "result": "",
    "resultDate": "",
    "resultUrl": ""
+  },
+  {
+   "id": "okazaki-operator",
+   "org": "岡崎市／BSNアイネット",
+   "kind": "予定",
+   "what": "岡崎市：AIで対応しにくい問い合わせをWeb会議でオペレーターにつなぐ機能の追加（2026年度内の予定）",
+   "start": "",
+   "end": "2027-03",
+   "check": "機能の追加時期",
+   "url": "https://prtimes.jp/main/html/rd/p/000000031.000071705.html",
+   "result": "",
+   "resultDate": "",
+   "resultUrl": ""
+  },
+  {
+   "id": "osaka-welfare-ai-bid",
+   "org": "大阪市",
+   "kind": "予定",
+   "what": "大阪市：福祉事業者向けAI問い合わせ対応の委託（契約期間は令和9年4月から令和10年3月の見込み）",
+   "start": "2027-04",
+   "end": "2028-03",
+   "check": "受託事業者の決定",
+   "url": "https://www.city.osaka.lg.jp/templates/proposal_hattyuuannkenn/fukushi/0000693538.html",
+   "result": "",
+   "resultDate": "",
+   "resultUrl": ""
   }
  ]
 }
