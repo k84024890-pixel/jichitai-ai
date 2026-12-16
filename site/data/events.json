@@ -116,6 +116,19 @@
    "result": "",
    "resultDate": "",
    "resultUrl": ""
+  },
+  {
+   "id": "kitakyushu-kyojo-os",
+   "org": "北九州市／パナソニックHD",
+   "kind": "予定",
+   "what": "北九州市：AIを使う共助OSの共同実証（2027年度、市内の特定エリア）",
+   "start": "2027-04",
+   "end": "",
+   "check": "実証の開始時期と地域の範囲。事業化は2028年度を目指す",
+   "url": "https://www.nikkei.com/article/DGXZQOJC143V20U6A211C2000000/",
+   "result": "",
+   "resultDate": "",
+   "resultUrl": ""
   }
  ]
 }
