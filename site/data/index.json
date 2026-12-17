@@ -1,5 +1,6 @@
 {
  "dates": [
+  "2026-12-17",
   "2026-12-16",
   "2026-12-14",
   "2026-12-13",
@@ -26,28 +27,21 @@
  ],
  "services": [
   {
-   "name": "QueryLift",
-   "vendor": "QueryLift株式会社",
-   "announced": "2026-12-15",
-   "task": "住民が使う生成AIの回答と公式サイトの記載の照合",
-   "features": "登録した質問に対する6つの生成AIの回答を毎日取得し、公式サイトと照らして各文を分類する。改善案の作成もできる。",
-   "pricing": "公表を確認できず",
-   "form": "プラットフォームとして提供",
-   "lgwan": "発表文に記載なし",
-   "url": "https://prtimes.jp/main/html/rd/p/000000008.000162828.html",
-   "updates": []
-  },
-  {
    "name": "自治体AI zevo",
-   "vendor": "シフトプラス株式会社",
-   "announced": "2026-12-10",
-   "task": "庁内の文書作成・調べもの",
-   "features": "複数の生成AIモデルを選んで使える。12月に4モデルを追加",
-   "pricing": "モデル追加は追加費用なし。本体料金は公表を確認できず。10アカウントまでのトライアルあり",
-   "form": "LGWAN環境で使うシステム",
-   "lgwan": "対応",
-   "url": "https://prtimes.jp/main/html/rd/p/000000241.000056138.html",
+   "vendor": "シフトプラス",
+   "announced": "2026-12-16",
+   "task": "庁内の生成AI利用",
+   "features": "画像生成・編集モデル Gemini Nano Banana 3 を追加した。レイヤー分割、被写体のみの編集、透過背景画像の作成、画像内文字の翻訳ができる。",
+   "pricing": "追加費用なし（現契約プランの範囲内）",
+   "form": "全利用自治体に提供。利用には組織管理者の許可設定が必要",
+   "lgwan": "zevoはLGWAN環境で活用できるシステムと説明されている",
+   "url": "https://prtimes.jp/main/html/rd/p/000000243.000056138.html",
    "updates": [
+    {
+     "date": "2026-12-16",
+     "text": "Gemini Nano Banana 3を追加",
+     "url": "https://prtimes.jp/main/html/rd/p/000000243.000056138.html"
+    },
     {
      "date": "2026-12-10",
      "text": "PLaMo 3.1 Prime",
@@ -64,6 +58,18 @@
      "url": "https://prtimes.jp/main/html/rd/p/000000239.000056138.html"
     }
    ]
+  },
+  {
+   "name": "QueryLift",
+   "vendor": "QueryLift株式会社",
+   "announced": "2026-12-15",
+   "task": "住民が使う生成AIの回答と公式サイトの記載の照合",
+   "features": "登録した質問に対する6つの生成AIの回答を毎日取得し、公式サイトと照らして各文を分類する。改善案の作成もできる。",
+   "pricing": "公表を確認できず",
+   "form": "プラットフォームとして提供",
+   "lgwan": "発表文に記載なし",
+   "url": "https://prtimes.jp/main/html/rd/p/000000008.000162828.html",
+   "updates": []
   },
   {
    "name": "ごみ分別AI",
