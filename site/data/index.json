@@ -1,5 +1,6 @@
 {
  "dates": [
+  "2026-12-19",
   "2026-12-18",
   "2026-12-17",
   "2026-12-16",
@@ -27,6 +28,18 @@
   }
  ],
  "services": [
+  {
+   "name": "Front Agent",
+   "vendor": "Umee Technologies",
+   "announced": "2026-12-18",
+   "task": "窓口・電話相談の録音、文字起こし、要約",
+   "features": "対面・電話・オンライン会議の相談を文字起こしして要約し、相談傾向の把握やカスハラ対応の記録に使える。",
+   "pricing": "公表を確認できず",
+   "form": "クラウドサービス（moconavi LGWAN クラウドゲートウェイ経由で利用）",
+   "lgwan": "moconavi LGWAN クラウドゲートウェイサービス（LGWAN-ASP登",
+   "url": "https://news.toremaga.com/computer/ai/4418916.html",
+   "updates": []
+  },
   {
    "name": "VoXT One 答弁書作成支援サービス",
    "vendor": "アドバンスト・メディア",

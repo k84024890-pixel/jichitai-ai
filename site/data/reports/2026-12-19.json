@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-19",
+ "summary": [
+  "直近3日の新着は、Front AgentのLGWAN連携開始、ODSのAI政策要望書の提出、QommonsAIの研修・合宿の実施報告である。",
+  "注目テーマは、LGWAN環境で窓口・電話相談の録音と要約を使えるようにする動きと、職員研修を通じた生成AIの定着である。",
+  "自治体DXでは、LGWAN経由で使えるAIサービスの範囲が広がっており、導入前に料金や運用体制を確認することが検討材料になる。"
+ ],
+ "weekly": [
+  "今週は、議会答弁書の作成支援、窓口AIアバター、電話応対の音声AIなど、窓口・議会対応の業務にAIを使う動きが続いた。",
+  "自治体AI zevoが複数の生成AIモデルを追加し、国の源内基準の更新やAI・デジタル改革推進会議も続くなど、基盤と制度の整備が進んだ。",
+  "後半はLGWAN連携や研修・政策要望といった、導入後の定着と安全面を扱う動きが目立った。"
+ ],
+ "topics": [
+  "LGWAN環境での窓口・電話相談の録音と要約（Front Agent）",
+  "QommonsAIを使った職員研修と広域連携での政策立案",
+  "自治体のAI安全利用と地域AXを求める政策要望"
+ ],
+ "insights": [
+  "LGWAN経由で使えるクラウドサービスが105種類に増えており、窓口・電話の記録を活用する場合は、料金と個人情報の扱いを導入前に確かめる必要がある。",
+  "研修では、AIを使い慣れていない職員が多いことが報告されており、導入後も議会対応などの具体的な業務に沿った研修が定着の鍵になる。",
+  "公開Webシステムへの脆弱性対策など、AI導入に伴う安全対策の費用負担が課題として要望に挙がっている。"
+ ],
+ "note": "公募型プロポーザルは、今回の検索では締切前の新規案件を確認できなかった。",
+ "items": [
+  {
+   "title": "Umee Technologies、対話インサイトAI「Front Agent」がレコモットの「moconavi LGWAN クラウドゲートウェイサービス」と連携開始",
+   "short": "Umee、Front AgentをLGWAN連携で提供",
+   "published": "2026-12-18",
+   "source": "PR TIMES（Umee Technologies発表）",
+   "url": "https://news.toremaga.com/computer/ai/4418916.html",
+   "org": "Umee Technologies／レコモット",
+   "tag": "新サービス",
+   "issuer": "企業・団体",
+   "effect": "なし（発表文に記載なし）",
+   "summary": "窓口や電話の相談を録音して文字起こし・要約するAIを、LGWAN環境のゲートウェイ経由で使えるようにした。ネットワークの大きな変更は不要としている（事業者の説明）。",
+   "product": "Front Agent",
+   "pick": 1
+  },
+  {
+   "title": "自治体の安全なAI活用と地域全体のAX推進に向けた「ODS AI政策要望書」を政府へ提出",
+   "short": "ODS、自治体のAI安全活用を政府へ要望",
+   "published": "2026-12-18",
+   "source": "PR TIMES（SDGsデジタル社会推進機構発表）",
+   "url": "https://resemom.jp/release/prtimes/20261218/241657.html",
+   "org": "SDGsデジタル社会推進機構",
+   "tag": "制度・ガイドライン",
+   "issuer": "企業・団体",
+   "effect": "対象外",
+   "summary": "AI安全利用基準の整備、財政支援、AI人材育成、地域企業と連携する地域AXの推進など5つの柱の要望書を政府に提出した。"
+  },
+  {
+   "title": "自治体の垣根を越え、生成AIで地域課題の解決へ。香川県中讃広域圏で3日間の生成AI活用合宿を実施",
+   "short": "Polimill、中讃広域圏で生成AI合宿を実施",
+   "published": "2026-12-19",
+   "source": "PR TIMES（Polimill発表）",
+   "url": "https://www.jiji.com/jc/article?k=000000851.000088829&g=prt",
+   "org": "Polimill／中讃広域行政事務組合",
+   "tag": "導入事例",
+   "issuer": "企業・団体",
+   "effect": "なし（発表文に記載なし）",
+   "summary": "丸亀市など1市4町と組合の職員16名が3日間、QommonsAIを使い広域連携の政策提案書を作成した。",
+   "product": "QommonsAI"
+  },
+  {
+   "title": "QommonsAI活用研修を鹿児島県伊佐市で実施 - 全職員向け・管理職向け研修を通じて、生成AIの業務活用を学ぶ",
+   "short": "Polimill、伊佐市でQommonsAI研修",
+   "published": "2026-12-17",
+   "source": "PR TIMES（Polimill発表）",
+   "url": "https://prtimes.com/main/html/rd/p/000000849.000088829.html",
+   "org": "Polimill／伊佐市",
+   "tag": "導入事例",
+   "issuer": "企業・団体",
+   "effect": "なし（発表文に記載なし）",
+   "summary": "全職員向けと管理職向けの研修を計42名で実施し、議会対応のワークを行った。参加者の多くは、QommonsAIを日常では使っていなかった。",
+   "product": "QommonsAI"
+  }
+ ],
+ "services": [
+  {
+   "name": "Front Agent",
+   "vendor": "Umee Technologies",
+   "announced": "2026-12-18",
+   "task": "窓口・電話相談の録音、文字起こし、要約",
+   "features": "対面・電話・オンライン会議の相談を文字起こしして要約し、相談傾向の把握やカスハラ対応の記録に使える。",
+   "pricing": "公表を確認できず",
+   "form": "クラウドサービス（moconavi LGWAN クラウドゲートウェイ経由で利用）",
+   "lgwan": "moconavi LGWAN クラウドゲートウェイサービス（LGWAN-ASP登",
+   "url": "https://news.toremaga.com/computer/ai/4418916.html",
+   "updates": []
+  }
+ ]
+}
