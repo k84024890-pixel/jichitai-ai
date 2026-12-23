@@ -1,5 +1,6 @@
 {
  "dates": [
+  "2026-12-23",
   "2026-12-22",
   "2026-12-21",
   "2026-12-20",
@@ -32,6 +33,56 @@
  ],
  "services": [
   {
+   "name": "自治体AI zevo",
+   "vendor": "シフトプラス",
+   "announced": "2026-12-22",
+   "task": "職員の文書作成・調査などの生成AI利用",
+   "features": "Gemini Heliumを追加。長文資料の処理に向くとされる。利用には組織管理者の許可設定が必要。",
+   "pricing": "追加費用なし（契約中のプランの範囲内）",
+   "form": "クラウド型。LGTalkからも利用できる",
+   "lgwan": "LGWAN環境で利用できるシステムとして提供",
+   "url": "https://prtimes.com/main/html/rd/p/000000244.000056138.html",
+   "updates": [
+    {
+     "date": "2026-12-22",
+     "text": "Gemini Heliumを追加提供",
+     "url": "https://prtimes.com/main/html/rd/p/000000244.000056138.html"
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Gemini Nano Banana 3を追加",
+     "url": "https://prtimes.jp/main/html/rd/p/000000243.000056138.html"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "PLaMo 3.1 Prime",
+     "url": "https://prtimes.jp/main/html/rd/p/000000241.000056138.html"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "Gemini 4 Neon",
+     "url": "https://prtimes.jp/main/html/rd/p/000000240.000056138.html"
+    },
+    {
+     "date": "2026-12-07",
+     "text": "GPT-6.2の2モデル",
+     "url": "https://prtimes.jp/main/html/rd/p/000000239.000056138.html"
+    }
+   ]
+  },
+  {
+   "name": "AIクマ検知システム",
+   "vendor": "シーディアイ（VISION WORKS）",
+   "announced": "2026-12-22",
+   "task": "クマの検知・追跡・通知・出没記録",
+   "features": "最大500m先を検知（設置条件で変動）。180°カメラ、PTZ自動追跡、赤外線夜間撮影、LINE・メール通知。",
+   "pricing": "公表を確認できず",
+   "form": "カメラ設置型。太陽光とSIM、またはStarlinkで接続",
+   "lgwan": "発表文に記載なし",
+   "url": "https://www.jiji.com/jc/article?k=000000002.000195567&g=prt",
+   "updates": []
+  },
+  {
    "name": "Front Agent",
    "vendor": "Umee Technologies",
    "announced": "2026-12-18",
@@ -54,39 +105,6 @@
    "lgwan": "発表文に記載なし",
    "url": "https://prtimes.com/main/html/rd/p/000000851.000020223.html",
    "updates": []
-  },
-  {
-   "name": "自治体AI zevo",
-   "vendor": "シフトプラス",
-   "announced": "2026-12-16",
-   "task": "庁内の生成AI利用",
-   "features": "画像生成・編集モデル Gemini Nano Banana 3 を追加した。レイヤー分割、被写体のみの編集、透過背景画像の作成、画像内文字の翻訳ができる。",
-   "pricing": "追加費用なし（現契約プランの範囲内）",
-   "form": "全利用自治体に提供。利用には組織管理者の許可設定が必要",
-   "lgwan": "zevoはLGWAN環境で活用できるシステムと説明されている",
-   "url": "https://prtimes.jp/main/html/rd/p/000000243.000056138.html",
-   "updates": [
-    {
-     "date": "2026-12-16",
-     "text": "Gemini Nano Banana 3を追加",
-     "url": "https://prtimes.jp/main/html/rd/p/000000243.000056138.html"
-    },
-    {
-     "date": "2026-12-10",
-     "text": "PLaMo 3.1 Prime",
-     "url": "https://prtimes.jp/main/html/rd/p/000000241.000056138.html"
-    },
-    {
-     "date": "2026-12-09",
-     "text": "Gemini 4 Neon",
-     "url": "https://prtimes.jp/main/html/rd/p/000000240.000056138.html"
-    },
-    {
-     "date": "2026-12-07",
-     "text": "GPT-6.2の2モデル",
-     "url": "https://prtimes.jp/main/html/rd/p/000000239.000056138.html"
-    }
-   ]
   },
   {
    "name": "QueryLift",
