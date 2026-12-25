@@ -155,6 +155,19 @@
    "result": "",
    "resultDate": "",
    "resultUrl": ""
+  },
+  {
+   "id": "yakusho-zujo-training",
+   "org": "YAKUSHO／2自治体",
+   "kind": "実証",
+   "what": "防災図上訓練づくりのAI活用の実証（2自治体、自治体名は非公表）",
+   "start": "2027-01",
+   "end": "2027-03",
+   "check": "職員がAIで訓練資料を作る際の準備・手順、専用サービスと汎用生成AIの比較結果",
+   "url": "https://prtimes.com/main/html/rd/p/000000001.000195497.html",
+   "result": "",
+   "resultDate": "",
+   "resultUrl": ""
   }
  ]
 }
