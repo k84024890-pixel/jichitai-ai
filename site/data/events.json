@@ -168,6 +168,19 @@
    "result": "",
    "resultDate": "",
    "resultUrl": ""
+  },
+  {
+   "id": "matsudo-ai-avatar",
+   "org": "松戸市",
+   "kind": "実証",
+   "what": "松戸市：仮庁舎の窓口案内にAIアバターを試行導入（15言語対応）",
+   "start": "2027-01-04",
+   "end": "2027-03",
+   "check": "窓口案内の円滑化と職員負担の軽減の程度",
+   "url": "https://www.itmedia.co.jp/news/article/2612/25/2000004411/",
+   "result": "",
+   "resultDate": "",
+   "resultUrl": ""
   }
  ]
 }
